@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#8B5E3C">
-<meta name="app-version" content="14">
+<meta name="app-version" content="15">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="همسة طمأنينة">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -178,7 +178,7 @@ footer .num{font-size:16px}
     <p class="tagline">مساحة آمنة تثبت قلبك وروحك 🕊️ ✨ أنا هنا جنبك، ونتكلم بالراحة لحد ما قلبك يطمن</p>
     <div class="palettes" role="group" aria-label="ألوان الموقع">
       <span>اختاري ألوانك</span>
-      <button class="dot" data-p="cream" aria-pressed="true" aria-label="بيج وبني" style="background:linear-gradient(135deg,#F1E2CC 50%,#8B5E3C 50%)"></button>
+      <button class="dot" data-p="cream" aria-pressed="true" aria-label="بيج وبني" style="background:#E9D6BA"></button>
       <button class="dot" data-p="sage" aria-pressed="false" aria-label="أخضر هادئ" style="background:#C9D9B8"></button>
       <button class="dot" data-p="rose" aria-pressed="false" aria-label="وردي ترابي" style="background:#CC8A92"></button>
       <button class="dot" data-p="sky" aria-pressed="false" aria-label="أزرق سماوي" style="background:#BCD6E4"></button>
@@ -830,11 +830,11 @@ var S=[
 </script>
 
 <script>fetch('https://hamsat-tamanina.goatcounter.com/counter/%2Fhamsat-tamanina%2F.json').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('vcount');if(e&&d.count)e.textContent=d.count}).catch(function(){});</script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=14').catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=15').catch(function(){});}</script>
 <script>
 (function(){
   var reloading=false;
-  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'14';}
+  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'15';}
   function showToast(){
     if(document.getElementById('ht-update-toast'))return;
     var t=document.createElement('div');
