@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#A9636C">
-<meta name="app-version" content="13">
+<meta name="theme-color" content="#8B5E3C">
+<meta name="app-version" content="14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="همسة طمأنينة">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -25,9 +25,9 @@
 /* Layout: one calm column on soft washes; five tabs (همسة، قصص، ورد، هدية، أنا); six palettes retheme everything.
    Single-look page by choice: every color is a token and the background is explicit. */
 :root{
-  --bg:#FFF8F3; --card:#FFFDFB; --fg:#5D4E5A; --muted:#7A6A76;
-  --accent:#A9636C; --on-accent:#FFFFFF; --soft:#F6E3E0; --line:#EBDAD3;
-  --wash1:#F4D9D4; --wash2:#E3E8D6; --shadow:0 12px 32px rgba(93,78,90,.10);
+  --bg:#F7EFE4; --card:#FFFBF5; --fg:#4E4036; --muted:#7A6A5C;
+  --accent:#8B5E3C; --on-accent:#FFFFFF; --soft:#EFDFCB; --line:#E2CFB8;
+  --wash1:#EAD6BC; --wash2:#E3E8D6; --shadow:0 12px 32px rgba(78,64,54,.10);
   --f-display:'Aref Ruqaa','Tajawal',serif;
   --f-body:'Tajawal','Noto Naskh Arabic',system-ui,sans-serif;
   --f-quran:'Amiri Quran','Noto Naskh Arabic',serif;
@@ -178,7 +178,7 @@ footer .num{font-size:16px}
     <p class="tagline">مساحة آمنة تثبت قلبك وروحك 🕊️ ✨ أنا هنا جنبك، ونتكلم بالراحة لحد ما قلبك يطمن</p>
     <div class="palettes" role="group" aria-label="ألوان الموقع">
       <span>اختاري ألوانك</span>
-      <button class="dot" data-p="cream" aria-pressed="true" aria-label="كريمي" style="background:#F5E6D3"></button>
+      <button class="dot" data-p="cream" aria-pressed="true" aria-label="بيج وبني" style="background:linear-gradient(135deg,#F1E2CC 50%,#8B5E3C 50%)"></button>
       <button class="dot" data-p="sage" aria-pressed="false" aria-label="أخضر هادئ" style="background:#C9D9B8"></button>
       <button class="dot" data-p="rose" aria-pressed="false" aria-label="وردي ترابي" style="background:#CC8A92"></button>
       <button class="dot" data-p="sky" aria-pressed="false" aria-label="أزرق سماوي" style="background:#BCD6E4"></button>
@@ -261,11 +261,7 @@ footer .num{font-size:16px}
       <h2>لأنكِ الله</h2>
       <p class="hint">من أسماء الله الحسنى، بكلام بسيط يثبّت القلب.</p>
       <div class="names" id="names"></div>
-      <div class="row" style="justify-content:center"><button class="btn" id="moreNames">أسماء أكتر</button></div>
-    </div>
-    <div class="card">
-      <h2>كل الآيات</h2>
-      <div class="grid" id="verseGrid"></div>
+      <div class="row" style="justify-content:center"><button class="btn" id="moreNames">الاسم اللي بعده</button></div>
     </div>
   </section>
 
@@ -539,6 +535,7 @@ var S=[
     $$("[data-tab]").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.tab===t))});
     TABS.forEach(function(n){$("#p-"+n).hidden=(n!==t)});
     if(t==="hadya")drawCard();
+    if(t==="qesas"){try{if($("#reader").hidden&&S.length)openStory(S[0].id)}catch(e){}}
   }
   $$("[data-tab]").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.tab)})});
   var h=(location.hash||"").replace("#",""); if(TABS.indexOf(h)>-1)showTab(h);
@@ -618,7 +615,8 @@ var S=[
   function openStory(id){
     var s=S.filter(function(x){return x.id===id})[0];if(!s)return;
     var r=$("#reader");r.innerHTML="";r.hidden=false;$("#storyList").hidden=true;$("#storiesHead").hidden=true;
-    var back=el("button","btn ghost","← كل الحكايات");back.addEventListener("click",closeStory);
+    var i0=S.indexOf(s),nx0=S[(i0+1)%S.length];
+    var back=el("button","btn ghost","قصة تانية ←");back.addEventListener("click",function(){openStory(nx0.id)});
     var row=el("div","row");row.style.marginTop="0";row.appendChild(back);r.appendChild(row);
     r.appendChild(el("h2","",s.title));
     r.appendChild(el("p","hint",s.sub+" · قراءة نحو "+ar(s.min)+" دقائق"));
@@ -629,7 +627,7 @@ var S=[
     });
     r.appendChild(el("div","endbox",s.end));
     var i=S.indexOf(s),nx=S[(i+1)%S.length];
-    var nb=el("button","btn","الحكاية التالية: "+nx.title.split("..")[0]);nb.addEventListener("click",function(){openStory(nx.id);window.scrollTo({top:0})});
+    var nb=el("button","btn","قصة تانية: "+nx.title.split("..")[0]);nb.addEventListener("click",function(){openStory(nx.id);window.scrollTo({top:0})});
     var nr=el("div","row");nr.style.justifyContent="center";nr.appendChild(nb);r.appendChild(nr);
     window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
   }
@@ -643,15 +641,7 @@ var S=[
   var KEYS_V=Object.keys(V),fk=null;
   function setFeatured(k){fk=k;$("#featuredText").textContent=V[k].t;$("#featuredRef").textContent=V[k].r+(PARTIAL[k]?" (جزء من الآية)":"");$("#featuredMeaning").textContent=V[k].m}
   setFeatured("v1328");
-  var VB=KEYS_V.map(function(k){
-    var b=el("button","mini",V[k].t);
-    b.addEventListener("click",function(){setFeatured(k);$("#featured").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})});
-    return b;
-  });
-  var vShown=0;
-  function showVerses(n){for(var k=0;k<n&&vShown<VB.length;k++){$("#verseGrid").appendChild(VB[vShown++])}}
-  showVerses(4);
-  $("#newVerse").addEventListener("click",function(){var n;do{n=KEYS_V[Math.floor(Math.random()*KEYS_V.length)]}while(n===fk);setFeatured(n);showVerses(1)});
+  $("#newVerse").addEventListener("click",function(){var n;do{n=KEYS_V[Math.floor(Math.random()*KEYS_V.length)]}while(n===fk);setFeatured(n)});
   /* hadith: one at a time */
   var hi=-1;
   function setHadith(i){hi=i;var x=H[i];$("#hdText").textContent=x.t;$("#hdSrc").textContent=x.s;$("#hdMean").textContent="الشرح: "+x.m}
@@ -691,10 +681,10 @@ var S=[
   drawT();
 
   var NB=N.map(function(x){var d=el("div","name");d.appendChild(el("b","",x.n));d.appendChild(el("span","",x.m));return d});
-  var nShown=0;
-  function showNames(n){for(var k=0;k<n&&nShown<NB.length;k++){$("#names").appendChild(NB[nShown++])}if(nShown>=NB.length){$("#moreNames").style.display="none"}}
-  $("#moreNames").addEventListener("click",function(){showNames(1)});
-  showNames(4);
+  var ni=0;
+  function setName(){var box=$("#names");box.innerHTML="";box.appendChild(NB[ni])}
+  $("#moreNames").addEventListener("click",function(){ni=(ni+1)%NB.length;setName()});
+  setName();
 
   /* gift card */
   function svg(inner){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">'+inner+'</svg>')}
@@ -840,11 +830,11 @@ var S=[
 </script>
 
 <script>fetch('https://hamsat-tamanina.goatcounter.com/counter/%2Fhamsat-tamanina%2F.json').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('vcount');if(e&&d.count)e.textContent=d.count}).catch(function(){});</script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=13').catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=14').catch(function(){});}</script>
 <script>
 (function(){
   var reloading=false;
-  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'13';}
+  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'14';}
   function showToast(){
     if(document.getElementById('ht-update-toast'))return;
     var t=document.createElement('div');
