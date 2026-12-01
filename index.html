@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#8B5E3C">
-<meta name="app-version" content="15">
+<meta name="app-version" content="16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="همسة طمأنينة">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -348,7 +348,7 @@ v653:{t:"وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِ�
 v1924:{t:"فَنَادَاهَا مِن تَحْتِهَا أَلَّا تَحْزَنِي قَدْ جَعَلَ رَبُّكِ تَحْتَكِ سَرِيًّا",r:"سورة مريم ٢٤",m:"في ذروة وجع مريم وخوفها جاءها نداء يطمئنها: لا تحزني، فقد جعل ربك تحتك جدول ماء. جاء الله لها بالسند والماء معًا."},
 v1925:{t:"وَهُزِّي إِلَيْكِ بِجِذْعِ النَّخْلَةِ تُسَاقِطْ عَلَيْكِ رُطَبًا جَنِيًّا",r:"سورة مريم ٢٥",m:"رزق قريب وطيّب جاء لمريم وهي في أضعف حالاتها. كأن الله يقول: أنا أعلم تعبك، وهذا غذاؤك ورزقك."},
 v337:{t:"فَتَقَبَّلَهَا رَبُّهَا بِقَبُولٍ حَسَنٍ وَأَنبَتَهَا نَبَاتًا حَسَنًا",r:"سورة آل عمران ٣٧",m:"تقبل الله مريم تقبلاً حسناً ورعاها كما تُرعى النبتة الطيبة حتى كبرت. وهذا لطف من الله بعبد يبدأ طريقه إليه."},
-v2152:{t:"فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ",r:"سورة البقرة ١٥٢",m:"وعد عظيم: إذا ذكرتِ الله ذكرك في الملأ الأعلى وفي قلب خلقه. وهو وعد من الله لا يعدله شيء."}
+v2152:{t:"فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ",r:"سورة البقرة ١٥٢",m:"ربنا بيقولك: اذكريني وأنا أذكرك. يعني لما تفتكري ربنا بقلبك أو بلسانك، هو سبحانه بيفتكرك برحمته وقربه وحفظه. حتى لو كلمة صغيرة، مش بتضيع عنده. وده وعد من ربنا، ووعده حق."}
 };
 
 /* ===== أحاديث مع شرح ===== */
@@ -562,11 +562,12 @@ var S=[
     {k:"press",label:"مضغوطة",mid:"إنتي شايلة كتير، ومش مطلوب منك تخلصيه كله النهارده. وأي حد مكانك كان هيتعب.",verses:["v2286"],story:"maryam",sl:"قصة مريم عليها السلام"},
     {k:"listen",label:"محتاجة حد يسمعني",mid:"اتكلمي زي ما تحبي، والكلام نفسه بيخفف. وربنا سامعك قبل ما تنطقي.",verses:["v2186"],story:"musa-madyan",sl:"قصة موسى ودعاؤه في مدين"},
     {k:"sad",label:"حزينة",mid:"الحزن مش ضعف ولا قلة إيمان. ده قلب حاسس، وربنا عارف ضيق صدرك.",verses:["v933","v935"],story:"ayyub",sl:"قصة أيوب وصبره"},
-    {k:"hope",label:"يائسة",mid:"سيدنا يونس كان لوحده في ظلمات تلات، ونادى ربنا، فربنا نجّاه. ظلمتك مش آخر الحكاية، وباب ربنا عمره ما اتقفل.",verses:["v3953","v945"],story:"yusuf",sl:"قصة يوسف: من البئر إلى العرش",hot:true}
+    {k:"hope",label:"يائسة",mid:"سيدنا يوسف كان لوحده في البئر، وبعدها خرج وربنا رفع قدره. وهو كمان كان في الضيق، وربنا كان معاه. ظلمتك مش آخر الحكاية، وباب ربنا عمره ما اتقفل.",verses:["v3953","v945"],story:"yusuf",sl:"قصة يوسف: من البئر إلى العرش",hot:true}
   ];
   var END="حضناكي أوي ... اطمني ... أنا جنبك ... مش هسيبك ... 🕊️";
   var DANGER=["انتحر","اموت","انهي حياتي","اخلص من حياتي","مش عاوزه اعيش","مش عايزه اعيش","اذي نفسي","اقتل نفسي","نفسي اختفي","تعبت من الحياه","مش قادره اكمل","مش عاوزه اكمل","مش عايزه اكمل","مفيش فايده من حياتي"];
   var KEYS={anx:["قلق","خايف","خوف","توتر","متوتر"],sleep:["نوم","انام","سهر","ارق","صاحيه"],press:["ضغط","مضغوط","زهق","مخنوق","تعبان","مرهق","ارهاق"],sad:["حزين","زعلان","بعيط","عياط","وحيد","وحده","مكسور","بكي"],hope:["يائس","ياس","مفيش امل","مفيش فايده","فاقده الامل","خلاص"],listen:["اتكلم","حد يسمع","محتاجه حد","فضفض"]};
+  var HUG={anx:"خدي نفس عميق... أنا جنبك، وهنسمع الخوف ده مع بعض بالراحة.",sleep:"الليل هادي عليكي إن شاء الله... سيبي همّك هنا وارتاحي، أنا جنبك.",press:"تعالي ارتاحي هنا شوية... مش لازم تشيلي كل حاجة لوحدك.",listen:"كلامك وصل... وإحساسك مفهوم... خدي وقتك، أنا سامعاكي.",sad:"أنا هنا... وحزنك مفهوم ومحترم، وبكرة ربنا يجبر قلبك إن شاء الله.",hope:"الحمد لله إنك جيتي... ومش لازم تبقي كويسة دلوقتي."};
   var rot=0;
   function detect(text){
     var n=norm(text),d=DANGER.some(function(w){return n.indexOf(norm(w))>-1}),st=null;
@@ -589,9 +590,10 @@ var S=[
     var s=STATES.filter(function(x){return x.k===stateKey})[0];
     var c=$("#replyCard");c.hidden=false;c.innerHTML="";
     var box=el("div","reply");
-    box.appendChild(el("p","hug",HUGS[rot++%HUGS.length]));
+    box.appendChild(el("p","hug",HUG[stateKey]||HUGS[rot++%HUGS.length]));
     box.appendChild(el("p","",s.mid));
     s.verses.forEach(function(k){box.appendChild(verseBox(k,true))});
+    box.querySelectorAll("details").forEach(function(d){d.open=true});
     var b=el("button","btn ghost",s.sl);b.addEventListener("click",function(){goStory(s.story)});
     var r=el("div","row");r.appendChild(b);box.appendChild(r);
     if(danger||s.hot)box.appendChild(hotline());
@@ -830,11 +832,11 @@ var S=[
 </script>
 
 <script>fetch('https://hamsat-tamanina.goatcounter.com/counter/%2Fhamsat-tamanina%2F.json').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('vcount');if(e&&d.count)e.textContent=d.count}).catch(function(){});</script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=15').catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=16').catch(function(){});}</script>
 <script>
 (function(){
   var reloading=false;
-  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'15';}
+  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'16';}
   function showToast(){
     if(document.getElementById('ht-update-toast'))return;
     var t=document.createElement('div');

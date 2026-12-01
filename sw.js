@@ -1,4 +1,4 @@
-var CACHE = 'hamsa-v15';
+var CACHE = 'hamsa-v16';
 var FILES = ['./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-180.png','./icon-1024.png'];
 
 self.addEventListener('install', function(e) {
