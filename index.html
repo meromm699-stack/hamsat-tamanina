@@ -5,11 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#A9636C">
+<meta name="app-version" content="13">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="همسة طمأنينة">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script data-goatcounter="https://hamsat-tamanina.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <title>همسة طمأنينة</title>
+<meta name="description" content="همسة طمأنينة — مساحة آمنة تثبت قلبك وروحك بالقرآن والأذكار والقصص.">
+<meta property="og:title" content="همسة طمأنينة">
+<meta property="og:description" content="مساحة آمنة تثبت قلبك وروحك… أنا هنا جنبك، ونتكلم بالراحة لحد ما قلبك يطمن.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meromm699-stack.github.io/hamsat-tamanina/">
+<meta property="og:image" content="https://meromm699-stack.github.io/hamsat-tamanina/icon-512.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +58,7 @@ header{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:
 .brand-en{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .tagline{max-width:34ch;font-size:17px;text-wrap:balance}
 .palettes{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:6px}
-.palettes span{font-size:13px;color:#8E7F8A;font-weight:700}
+.palettes span{font-size:13px;color:#6B5A66;font-weight:700}
 [data-palette="dusk"] .palettes span{color:var(--muted)}
 .dot{width:30px;height:30px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line);padding:0}
 .dot[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent)}
@@ -114,7 +121,7 @@ textarea::placeholder,input::placeholder{color:var(--muted);opacity:.9}
 .stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .scard{text-align:start;border:1.5px solid var(--line);background:var(--card);border-radius:28px;padding:18px 18px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;min-width:0;transition:transform .2s}
 .scard:hover{transform:translateY(-3px)}
-.scard b{font-family:var(--f-display);font-size:22px;color:var(--accent);line-height:1.6}
+.scard b{font-family:var(--f-display);font-size:22px;color:var(--accent);line-height:1.6;min-height:3.2em}
 .scard small{color:var(--muted);font-size:14px}
 .reader{display:flex;flex-direction:column;gap:16px;font-family:var(--f-story);font-size:18px;line-height:2.05}
 .reader h2{font-size:30px}
@@ -149,11 +156,13 @@ footer .num{font-size:16px}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:420px){body{font-size:16px}.faces{gap:5px}.face{font-size:12px}.verse{font-size:23px}.reader{font-size:17px}nav button{font-size:14px}.stick{gap:6px}}
+#reader:empty{display:none!important}
 </style>
 </head>
 
 <body>
 <div id="app" dir="rtl" lang="ar">
+  <noscript><p style="text-align:center;padding:20px">التطبيق يحتاج تشغيل الجافاسكربت عشان يشتغل، فعّليه من إعدادات المتصفح.</p></noscript>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="flower" viewBox="0 0 30 30"><g fill="var(--accent)" opacity=".85"><circle cx="15" cy="7" r="4.4"/><circle cx="22.6" cy="12.5" r="4.4"/><circle cx="19.7" cy="21.4" r="4.4"/><circle cx="10.3" cy="21.4" r="4.4"/><circle cx="7.4" cy="12.5" r="4.4"/></g><circle cx="15" cy="15" r="3.6" fill="var(--card)"/></symbol>
   </svg>
@@ -294,11 +303,20 @@ footer .num{font-size:16px}
     </div>
   </section>
 
-  <footer>
+  <section class="card" id="apps" style="text-align:center;margin-bottom:14px">
+      <h2>تطبيقاتنا</h2>
+      <p class="hint">من همسة طمأنينة، لكل حبايبنا</p>
+      <div class="row" style="justify-content:center">
+        <a class="btn ghost" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://meromm699-stack.github.io/hamsat-vocal/">🎵 مزيل موسيقى</a>
+        <a class="btn ghost" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://meromm699-stack.github.io/allam-karma/">🎮 عالم كارما</a>
+        <a class="btn ghost" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://www.instagram.com/hamsat.tamanina.ai">📸 إنستجرام</a>
+      </div>
+    </section>
+<footer>
     <p>الردود هنا مكتوبة مسبقاً بحب، مش محادثة مع شخص.</p>
-    <p>الخط الساخن للصحة النفسية: <span class="num">16328</span> (مجاني، على مدار الساعة).</p>
+    <p>الخط الساخن للصحة النفسية: <a class="num" href="tel:16328" style="text-decoration:none;color:inherit">16328</a> (مجاني، على مدار الساعة).</p>
     <p>همسة طمأنينة | Hamsat Tamanina 🤍</p>
-    <p class="visits">عدد الزوار: <img src="https://hamsat-tamanina.goatcounter.com/counter/TOTAL.svg" alt="عدد الزوار" style="height:22px;vertical-align:middle"></p>
+    <p class="visits">عدد الزوار: <span class="num" id="vcount">…</span></p>
   </footer>
 </div>
 
@@ -821,6 +839,51 @@ var S=[
 })();
 </script>
 
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=12').catch(function(){});}</script>
+<script>fetch('https://hamsat-tamanina.goatcounter.com/counter/%2Fhamsat-tamanina%2F.json').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('vcount');if(e&&d.count)e.textContent=d.count}).catch(function(){});</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=13').catch(function(){});}</script>
+<script>
+(function(){
+  var reloading=false;
+  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'13';}
+  function showToast(){
+    if(document.getElementById('ht-update-toast'))return;
+    var t=document.createElement('div');
+    t.id='ht-update-toast';
+    t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;background:#A9636C;color:#fff;border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:0 12px 32px rgba(93,78,90,.25);display:flex;gap:10px;align-items:center';
+    var s=document.createElement('span');s.textContent='✨ وصل تحديث جديد لهمسة طمأنينة';t.appendChild(s);
+    var b=document.createElement('button');b.textContent='حدّثي دلوقتي';
+    b.style.cssText='border:0;background:#fff;color:#A9636C;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer';
+    b.onclick=function(){doUpdate();};
+    t.appendChild(b);
+    document.body.appendChild(t);
+  }
+  function doUpdate(){
+    if(reloading)return;reloading=true;
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.getRegistration().then(function(reg){if(reg)return reg.update().catch(function(){});}).catch(function(){});
+      setTimeout(function(){location.reload();},2000);
+    }else{location.reload();}
+  }
+  function typing(){var a=document.activeElement;return a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT');}
+  function check(){
+    fetch('version.json?_='+Date.now()).then(function(r){return r.json();}).then(function(d){
+      if(d&&d.v&&String(d.v)!==cur()){
+        showToast();
+        if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(reg){if(reg)reg.update().catch(function(){});}).catch(function(){});}
+        if(!typing()){setTimeout(function(){if(!typing())doUpdate();},4000);}
+      }
+    }).catch(function(){});
+  }
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(reloading)return;reloading=true;location.reload();
+    });
+  }
+  setInterval(check,5*60*1000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});
+  window.addEventListener('focus',check);
+  setTimeout(check,8000);
+})();
+</script>
 </body>
 </html>
