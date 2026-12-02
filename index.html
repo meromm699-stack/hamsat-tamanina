@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#8B5E3C">
-<meta name="app-version" content="26">
+<meta name="app-version" content="27">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="همسة طمأنينة">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -50,6 +50,7 @@ body::after{bottom:-16vw;inset-inline-end:-18vw;background:radial-gradient(circl
 #app{position:relative;z-index:1;max-width:680px;margin:0 auto;padding-block:20px 40px;display:flex;flex-direction:column;gap:20px}
 h1,h2,h3,p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
+*{-webkit-tap-highlight-color:transparent}button,.chip,[role=button],a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:12px}
 
 header{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;padding-top:6px}
@@ -833,11 +834,11 @@ var S=[
 </script>
 
 <script>fetch('https://hamsat-tamanina.goatcounter.com/counter/%2Fhamsat-tamanina%2F.json').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('vcount');if(e&&d.count)e.textContent=d.count}).catch(function(){});</script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=26').catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=27').catch(function(){});}</script>
 <script>
 (function(){
   var reloading=false;
-  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'26';}
+  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'27';}
   function showToast(){
     if(document.getElementById('ht-update-toast'))return;
     var t=document.createElement('div');
