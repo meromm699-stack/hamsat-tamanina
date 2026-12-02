@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#8B5E3C">
-<meta name="app-version" content="18">
+<meta name="app-version" content="19">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="همسة طمأنينة">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -618,7 +618,7 @@ var S=[
     var s=S.filter(function(x){return x.id===id})[0];if(!s)return;
     var r=$("#reader");r.innerHTML="";r.hidden=false;$("#storyList").hidden=true;$("#storiesHead").hidden=true;
     var i0=S.indexOf(s),nx0=S[(i0+1)%S.length];
-    var back=el("button","btn ghost","قصة تانية ←");back.addEventListener("click",closeStory);
+    var back=el("button","btn ghost","قصة تانية ←");back.addEventListener("click",function(){openStory(nx0.id)});
     var row=el("div","row");row.style.marginTop="0";row.appendChild(back);r.appendChild(row);
     r.appendChild(el("h2","",s.title));
     r.appendChild(el("p","hint",s.sub+" · قراءة نحو "+ar(s.min)+" دقائق"));
@@ -629,7 +629,7 @@ var S=[
     });
     r.appendChild(el("div","endbox",s.end));
     var i=S.indexOf(s),nx=S[(i+1)%S.length];
-    var nb=el("button","btn","قصة تانية");nb.addEventListener("click",closeStory);
+    var nb=el("button","btn","قصة تانية");nb.addEventListener("click",function(){openStory(nx.id)});
     var nr=el("div","row");nr.style.justifyContent="center";nr.appendChild(nb);r.appendChild(nr);
     window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
   }
@@ -832,11 +832,11 @@ var S=[
 </script>
 
 <script>fetch('https://hamsat-tamanina.goatcounter.com/counter/%2Fhamsat-tamanina%2F.json').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('vcount');if(e&&d.count)e.textContent=d.count}).catch(function(){});</script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=18').catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=19').catch(function(){});}</script>
 <script>
 (function(){
   var reloading=false;
-  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'18';}
+  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'19';}
   function showToast(){
     if(document.getElementById('ht-update-toast'))return;
     var t=document.createElement('div');
