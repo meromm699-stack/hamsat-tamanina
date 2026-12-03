@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#8B5E3C">
-<meta name="app-version" content="31">
+<meta name="app-version" content="32">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="همسة طمأنينة">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -673,7 +673,7 @@ var S=[
     var c=counts[di];
     $("#count").textContent=ar(c);$("#dhikrName").textContent=D[di].n;
     arc.style.strokeDashoffset=C*(1-c/33);
-    $("#total").textContent=c>=33?("أكملتي "+ar(33)+" 🤍 تقبّل الله منكِ. اضغطي لو عايزة تبدئي من جديد"):"خطوة خطوة، بالراحة";
+    $("#total").textContent=c>=33?"تقبّل الله منكِ ♡":"";
   }
   D.forEach(function(d,i){
     var b=el("button","chip",d.n);b.setAttribute("aria-pressed",String(i===0));
@@ -834,11 +834,11 @@ var S=[
 </script>
 
 <script>fetch('https://hamsat-tamanina.goatcounter.com/counter/%2Fhamsat-tamanina%2F.json').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('vcount');if(e&&d.count)e.textContent=d.count}).catch(function(){});</script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=31').catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=32').catch(function(){});}</script>
 <script>
 (function(){
   var reloading=false;
-  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'31';}
+  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'32';}
   function showToast(){
     if(document.getElementById('ht-update-toast'))return;
     var t=document.createElement('div');
