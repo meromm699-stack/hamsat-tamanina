@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#8B5E3C">
-<meta name="app-version" content="34">
+<meta name="app-version" content="35">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="همسة طمأنينة">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -190,11 +190,11 @@ footer .num{font-size:16px}
   </header>
 
   <nav role="tablist" aria-label="الأقسام">
-    <button role="tab" id="t-hamsa" data-tab="hamsa" aria-selected="true">همسة</button>
-    <button role="tab" id="t-qesas" data-tab="qesas" aria-selected="false">قصص</button>
-    <button role="tab" id="t-ward" data-tab="ward" aria-selected="false">الوِرْد</button>
-    <button role="tab" id="t-hadya" data-tab="hadya" aria-selected="false">هدية</button>
-    <button role="tab" id="t-ana" data-tab="ana" aria-selected="false">أنا</button>
+    <button role="tab" id="t-hamsa" data-tab="hamsa" aria-selected="true">هَمْسَة</button>
+    <button role="tab" id="t-qesas" data-tab="qesas" aria-selected="false">قِصَص</button>
+    <button role="tab" id="t-ward" data-tab="ward" aria-selected="false">وِرْد</button>
+    <button role="tab" id="t-hadya" data-tab="hadya" aria-selected="false">هَدِيَّة</button>
+    <button role="tab" id="t-ana" data-tab="ana" aria-selected="false">أَنَا</button>
   </nav>
 
   <section class="panel" id="p-hamsa" role="tabpanel" aria-labelledby="t-hamsa">
@@ -834,11 +834,11 @@ var S=[
 </script>
 
 <script>fetch('https://hamsat-tamanina.goatcounter.com/counter/%2Fhamsat-tamanina%2F.json').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('vcount');if(e&&d.count)e.textContent=d.count}).catch(function(){});</script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=34').catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=35').catch(function(){});}</script>
 <script>
 (function(){
   var reloading=false;
-  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'34';}
+  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'35';}
   function showToast(){
     if(document.getElementById('ht-update-toast'))return;
     var t=document.createElement('div');
