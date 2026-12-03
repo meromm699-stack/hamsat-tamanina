@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#8B5E3C">
-<meta name="app-version" content="35">
+<meta name="app-version" content="36">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="همسة طمأنينة">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -227,7 +227,7 @@ footer .num{font-size:16px}
     </div>
     <div class="card">
       <h2>حديث يطمنك</h2>
-      <p class="hint">حديث واحد في كل مرة، مع شرح يفتح القلب.</p>
+      <p class="hint">كلمة من النبي ﷺ تطمّن قلبك بالراحة.</p>
       <div class="frame"><p class="hadithText" id="hdText"></p><p class="ref" id="hdSrc"></p></div>
       <p class="meaning" id="hdMean"></p>
       <div class="row" style="justify-content:center"><button class="btn" id="newHadith">حديث تاني</button></div>
@@ -648,7 +648,7 @@ var S=[
   $("#newVerse").addEventListener("click",function(){var n;do{n=KEYS_V[Math.floor(Math.random()*KEYS_V.length)]}while(n===fk);setFeatured(n)});
   /* hadith: one at a time */
   var hi=-1;
-  function setHadith(i){hi=i;var x=H[i];$("#hdText").textContent=x.t;$("#hdSrc").textContent=x.s;$("#hdMean").textContent="الشرح: "+x.m}
+  function setHadith(i){hi=i;var x=H[i];$("#hdText").textContent=x.t;$("#hdSrc").textContent=x.s;$("#hdMean").textContent=x.m}
   $("#newHadith").addEventListener("click",function(){var n;do{n=Math.floor(Math.random()*H.length)}while(n===hi&&H.length>1);setHadith(n)});
   setHadith(Math.floor(Math.random()*H.length));
 
@@ -834,11 +834,11 @@ var S=[
 </script>
 
 <script>fetch('https://hamsat-tamanina.goatcounter.com/counter/%2Fhamsat-tamanina%2F.json').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('vcount');if(e&&d.count)e.textContent=d.count}).catch(function(){});</script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=35').catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=36').catch(function(){});}</script>
 <script>
 (function(){
   var reloading=false;
-  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'35';}
+  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'36';}
   function showToast(){
     if(document.getElementById('ht-update-toast'))return;
     var t=document.createElement('div');
