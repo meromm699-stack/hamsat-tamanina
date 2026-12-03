@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#8B5E3C">
-<meta name="app-version" content="37">
+<meta name="app-version" content="38">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="همسة طمأنينة">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -243,7 +243,7 @@ footer .num{font-size:16px}
       <div class="chips" id="adkChips" style="justify-content:center"></div>
       <div class="frame"><p class="hadithText" id="adkText"></p><p class="ref" id="adkRef"></p></div>
       <p class="meaning" id="adkMean"></p>
-      <div class="row" style="justify-content:center;align-items:center"><span class="total" id="adkCount"></span><button class="btn" id="adkNext">الذكر اللي بعده</button></div>
+      <div class="row" style="justify-content:center;align-items:center"><button class="btn" id="adkNext">الذكر اللي بعده</button></div>
     </div>
     <div class="card">
       <h2>سبحة</h2>
@@ -659,7 +659,7 @@ var S=[
 
   /* adhkar: pick a time, then go through its items one by one */
   var ai=0,aj=0;
-  function setAdk(){var c=ADK[ai],it=c.items[aj];$("#adkText").textContent=it.t;$("#adkRef").textContent=it.r+(it.c?" · "+it.c:"");$("#adkMean").textContent=it.m;$("#adkCount").textContent=(aj+1)+" من "+c.items.length}
+  function setAdk(){var c=ADK[ai],it=c.items[aj];$("#adkText").textContent=it.t;$("#adkRef").textContent=it.r+(it.c?" · "+it.c:"");$("#adkMean").textContent=it.m}
   ADK.forEach(function(c,i){var b=el("button","chip",c.k);b.setAttribute("aria-pressed",String(i===0));b.addEventListener("click",function(){ai=i;aj=0;$$("#adkChips .chip").forEach(function(x,j){x.setAttribute("aria-pressed",String(j===i))});setAdk()});$("#adkChips").appendChild(b)});
   $("#adkNext").addEventListener("click",function(){aj=(aj+1)%ADK[ai].items.length;setAdk()});
   setAdk();
@@ -832,11 +832,11 @@ var S=[
 </script>
 
 <script>fetch('https://hamsat-tamanina.goatcounter.com/counter/%2Fhamsat-tamanina%2F.json').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('vcount');if(e&&d.count)e.textContent=d.count}).catch(function(){});</script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=37').catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=38').catch(function(){});}</script>
 <script>
 (function(){
   var reloading=false;
-  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'37';}
+  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'38';}
   function showToast(){
     if(document.getElementById('ht-update-toast'))return;
     var t=document.createElement('div');
